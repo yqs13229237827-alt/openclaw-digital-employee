@@ -26,6 +26,32 @@ company knowledge and tools, and gradually takes over the repetitive execution
 that people used to have to learn and repeat — while staying inside
 permissions that are enforced by the runtime, not by promises in a prompt.
 
+## Architecture at a glance
+
+The whole framework in one picture — same structure as
+[docs/architecture.md](docs/architecture.md):
+
+```mermaid
+flowchart TD
+    role["ROLE / IDENTITY — Soul<br/>Who the agent is, and its behavioural boundaries"]
+    fw["PERMISSIONS &amp; FIREWALL<br/>Every action passes here — runtime-enforced, not a promise in a prompt"]
+    mem["LONG-TERM MEMORY<br/>Three layers: raw records · boot index (&lt;10 KB) · structured knowledge"]
+    skills["SKILLS — 7 STANDARDS<br/>permissions · promise ledger · memory · cron · long tasks · people profiles"]
+    cron["CRON / HEARTBEAT<br/>Proactive, scheduled work: promise check · briefing · archiving · learning slot"]
+    ledger["PROMISE LEDGER + LONG-TASK FEEDBACK<br/>Every “I'll do it later” gets a carrier — or it is not said"]
+    loop["THE LEARNING LOOP<br/>Self-review → self-evolution → self-learning"]
+    rule["Iron rule: “Written to a file ≠ in effect.”<br/>Multi-agent collaboration sits across all of it."]
+
+    role --> fw
+    fw --> mem
+    fw --> skills
+    fw --> cron
+    mem --> ledger
+    skills --> ledger
+    cron --> ledger
+    ledger --> loop --> rule
+```
+
 ## What's inside
 
 | Area | What it is | Status |
